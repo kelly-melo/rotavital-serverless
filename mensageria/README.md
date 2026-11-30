@@ -1,7 +1,8 @@
 # Atividade Individual 2 — Mensageria (Infraestrutura de Software, CESAR School 2026.2)
 
-**Aluno:** _seu nome_
-**Caminho escolhido:** A — ElasticMQ local (Docker)
+**Estudante:** Kelly Priscilla de Siqueira Melo
+**Caminho escolhido:** A — ElasticMQ local (Docker), executado no GitHub Codespaces
+**Vídeo (até 3 min):** _colar o link aqui_
 
 ## Como rodar
 
@@ -9,10 +10,10 @@
 # Terminal 1: fila no ar
 docker run --rm -p 9324:9324 softwaremill/elasticmq-native
 
-# Terminal 2: criar a fila (visibility timeout = 15 s)
-./criar_filas.sh          # ou: ./criar_filas.sh dlq  (opcional, com DLQ)
-
+# Terminal 2: instalar boto3 e criar a fila (visibility timeout = 15 s)
 pip install boto3
+python criar_fila.py      # ou: python criar_fila.py dlq  (opcional, com DLQ)
+# alternativa com a AWS CLI instalada: ./criar_filas.sh
 
 # Terminais 3 e 4: consumidores
 python consumidor.py
